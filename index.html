@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | BCA Student</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --text: #ffffff;
+    --muted: #aab5c8;
+    --accent: #00d4ff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,17,32,.95);
+    z-index: 1000;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.home-content {
+    max-width: 650px;
+}
+
+.home h3 {
+    font-size: 25px;
+    color: var(--muted);
+}
+
+.home h1 {
+    font-size: 55px;
+    margin: 10px 0;
+}
+
+.home h2 {
+    font-size: 30px;
+    color: var(--accent);
+}
+
+.home p {
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #06111d;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.profile-circle {
+    width: 280px;
+    height: 280px;
+    border: 5px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    background: var(--card);
+    box-shadow: 0 0 35px rgba(0,212,255,.2);
+    flex-shrink: 0;
+}
+
+.heading {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.heading span {
+    color: var(--accent);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: .3s;
+    border: 1px solid #26344b;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.skill {
+    margin-bottom: 22px;
+}
+
+.skill p {
+    margin-bottom: 8px;
+}
+
+.progress {
+    background: #29364b;
+    height: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #33445e;
+    background: var(--card);
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+.contact-container textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+    border-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #070c17;
+    color: var(--muted);
+}
+
+.social a {
+    color: var(--accent);
+    text-decoration: none;
+    margin: 10px;
+}
+
+#message {
+    color: var(--accent);
+    margin-top: 10px;
+}
+
+@media(max-width: 850px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        padding: 20px;
+    }
+
+    nav.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 12px 0;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .home h1 {
+        font-size: 38px;
+    }
+
+    .profile-circle {
+        width: 200px;
+        height: 200px;
+        font-size: 65px;
+    }
+
+    section {
+        padding: 90px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio.</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#education" onclick="closeMenu()">Education</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+
+    <div class="home-content">
+        <h3>Hello, I'm</h3>
+        <h1>supriya khot</h1>
+        <h2>BCA Student & Web Developer</h2>
+
+        <p>
+            I am a BCA 6th semester student passionate about
+            web development, programming, and technology.
+            I love creating creative and user-friendly websites.
+        </p>
+
+        <a href="#about" class="btn">About Me</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="profile-circle">
+        👨‍💻
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <div class="about-content">
+        <p>
+            Hello! My name is Your Name. I am currently pursuing
+            Bachelor of Computer Applications (BCA), 6th Semester.
+
+            I have a strong interest in web development and software
+            technologies. I enjoy learning new programming languages,
+            developing projects, and improving my technical skills.
+
+            My goal is to become a professional software developer
+            and build useful digital solutions.
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="heading">My <span>Education</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Bachelor of Computer Applications</h3>
+            <p>BCA - 6th Semester</p>
+            <p>Your College Name</p>
+            <p>2023 - 2026</p>
+        </div>
+
+        <div class="card">
+            <h3>PUC / 12th</h3>
+            <p>Your Stream</p>
+            <p>Your College Name</p>
+            <p>2021 - 2023</p>
+        </div>
+
+        <div class="card">
+            <h3>SSLC / 10th</h3>
+            <p>Your School Name</p>
+            <p>Year of Completion: 2021</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Technical Skills</h3>
+
+            <div class="skill">
+                <p>HTML</p>
+                <div class="progress"><span style="width:90%"></span></div>
+            </div>
+
+            <div class="skill">
+                <p>CSS</p>
+                <div class="progress"><span style="width:80%"></span></div>
+            </div>
+
+            <div class="skill">
+                <p>JavaScript</p>
+                <div class="progress"><span style="width:70%"></span></div>
+            </div>
+
+            <div class="skill">
+                <p>Python</p>
+                <div class="progress"><span style="width:65%"></span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Other Skills</h3>
+            <p>Problem Solving</p>
+            <p>Communication</p>
+            <p>Teamwork</p>
+            <p>Time Management</p>
+            <p>Creative Thinking</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>
+                A personal portfolio website developed
+                using HTML, CSS and JavaScript.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Student Management System</h3>
+            <p>
+                A student management application
+                for maintaining student information.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Online Examination System</h3>
+            <p>
+                An online quiz and examination platform
+                with questions and results.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <div class="contact-container">
+
+        <form id="contactForm">
+
+            <input type="text" id="name"
+                placeholder="Your Name" required>
+
+            <input type="email" id="email"
+                placeholder="Your Email" required>
+
+            <input type="text" id="subject"
+                placeholder="Subject" required>
+
+            <textarea id="messageBox"
+                placeholder="Your Message" required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Your Name | Personal Portfolio</p>
+
+    <div class="social">
+        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        <a href="https://github.com" target="_blank">GitHub</a>
+        <a href="https://instagram.com" target="_blank">Instagram</a>
+    </div>
+
+    <p>Designed with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+
+// Mobile Navigation
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navbar").classList.remove("active");
+}
+
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit",
+function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("messageBox").value;
+
+    let mailto = "mailto:YOUR_EMAIL@gmail.com"
+        + "?subject=" + encodeURIComponent(subject)
+        + "&body=" + encodeURIComponent(
+            "Name: " + name +
+            "\nEmail: " + email +
+            "\nMessage: " + message
+        );
+
+    document.getElementById("message").innerText =
+        "Opening your email application...";
+
+    window.location.href = mailto;
+});
+
+// Reveal animation
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, {threshold: 0.1});
+
+document.querySelectorAll(".card, .about-content").forEach(el => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(25px)";
+    el.style.transition = "all 0.7s ease";
+    observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
